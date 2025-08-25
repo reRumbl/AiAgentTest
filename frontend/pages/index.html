@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агент оценки звонков</title>
+    <link rel="icon" href="../assets/icon.svg">
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+    <h1>Агент оценки звонков</h1>
+    <form id="eval-form">
+        <label for="text">Вставьте расшифровку телефонного разговора:</label><br><br>
+        <textarea id="text" name="text" required></textarea><br><br>
+        <button type="submit">Оценить</button>
+    </form>
+    <div id="result-container" style="display:none;">
+        <h2>Результат</h2>
+        <div id="result" class="result">
+            <!-- Результаты будут здесь -->
+        </div>
+    </div>
+
+    <script src="../scripts/index.js"></script>
+</body>
+</html>

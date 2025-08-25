@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+    backend:
+        build:
+            context: .
+            dockerfile: ./backend/Dockerfile
+        container_name: call-eval-backend
+        ports:
+            - "8000:8000"
+        volumes:
+            - huggingface_cache:/root/.cache/huggingface
+        networks:
+            - call-eval-net
+        environment:
+            - HUGGING_FACE_HUB_CACHE=/root/.cache/huggingface
+
+    frontend:
+        build:
+            context: .
+            dockerfile: ./frontend/Dockerfile
+        container_name: call-eval-frontend
+        ports:
+            - "8080:80" # Мы будем заходить на localhost:8080
+        depends_on:
+            - backend
+        networks:
+            - call-eval-net
+
+volumes:
+    huggingface_cache:
+        driver: local
+
+networks:
+    call-eval-net:
+        driver: bridge
